@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاجاتك عندنا</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0F6E4F;--green-d:#0a5238;--green-l:#E8F2ED;--gold:#F2B233;--bg:#F7F8F7;--ink:#12211C;--muted:#6B7C76;--line:#E3E9E6;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:150px}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:20;background:var(--green);padding:13px 0 15px;border-radius:0 0 22px 22px;box-shadow:0 6px 18px rgba(15,110,79,.18)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;font-weight:900;font-size:18px}
+.logo{width:34px;height:34px;border-radius:11px;background:var(--gold);display:grid;place-items:center;font-size:17px}
+.gov{background:rgba(255,255,255,.16);border:0;color:#fff;font-family:inherit;font-weight:700;font-size:13px;padding:9px 12px;border-radius:12px;max-width:150px}
+.note{color:#CDE7DB;font-size:11.5px;margin-top:8px;font-weight:600}
+.search{margin-top:10px;display:flex;align-items:center;gap:9px;background:#fff;border-radius:14px;padding:11px 14px}
+.search input{border:0;outline:0;flex:1;font-family:inherit;font-size:15px;background:transparent}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--muted);font-family:inherit;font-weight:700;font-size:13px;padding:9px 15px;border-radius:999px;cursor:pointer}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:20px 0 11px}
+.sec h2{font-size:16.5px;font-weight:900}
+.sec span{font-size:12px;color:var(--muted);font-weight:700}
+h3{font-size:15px;margin:18px 0 10px;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.thumb{height:100px;display:grid;place-items:center;font-size:38px;background:linear-gradient(160deg,var(--green-l),#fff)}
+.tag{position:absolute;top:8px;inset-inline-start:8px;background:var(--gold);color:#3b2a00;font-size:10px;font-weight:900;padding:3px 8px;border-radius:99px}
+.body{padding:11px 12px 13px;display:flex;flex-direction:column;gap:5px;flex:1}
+.name{font-size:13.5px;font-weight:700;line-height:1.35;min-height:37px}
+.unit{font-size:11px;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px}
+.price{font-weight:900;font-size:14.5px;color:var(--green)}
+.add{width:34px;height:34px;border-radius:11px;border:0;background:var(--green);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.panel2{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.panel2 p{font-size:13.5px;color:var(--muted);line-height:1.65}
+.big{font-size:24px;font-weight:900;color:var(--green)}
+.btn{background:var(--green);color:#fff;border:0;font-family:inherit;font-weight:900;font-size:14px;padding:13px 18px;border-radius:13px;cursor:pointer;width:100%}
+.btn.line{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:14px;background:#fff}
+.badge{font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;display:inline-block}
+.ok{background:var(--green-l);color:var(--green-d)}
+.wait{background:#FFF4DB;color:#8a6100}
+.tx{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.tx:last-child{border:0}
+.tx b{color:var(--green)}
+.nav{position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+.nav button{flex:1;background:none;border:0;font-family:inherit;font-size:11px;font-weight:700;color:var(--muted);padding:9px 0 11px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.nav button span{font-size:19px;line-height:1}
+.nav button.on{color:var(--green)}
+.hide{display:none!important}
+.empty{text-align:center;color:var(--muted);padding:34px 10px;font-weight:700;font-size:13.5px}
+.cartbar{position:fixed;inset-inline:16px;bottom:74px;max-width:888px;margin:0 auto;background:var(--green-d);color:#fff;border-radius:16px;padding:13px 16px;display:none;align-items:center;justify-content:space-between;box-shadow:0 10px 26px rgba(10,82,56,.35);z-index:29}
+.cartbar.show{display:flex}
+.cartbar b{font-size:14.5px}
+.cartbar button{background:var(--gold);border:0;color:#3b2a00;font-family:inherit;font-weight:900;font-size:13.5px;padding:10px 16px;border-radius:12px;cursor:pointer}
+.panel{position:fixed;inset:0;background:rgba(10,25,20,.45);display:none;z-index:40}
+.panel.show{display:block}
+.sheet{position:absolute;inset-inline:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:18px 18px 26px;max-height:82vh;overflow:auto;max-width:920px;margin:0 auto}
+.sheet h3{font-size:16px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}
+.sheet h3 span{color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer}
+.line{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.line .t{flex:1;font-size:13.5px;font-weight:700}
+.line .q{display:flex;align-items:center;gap:9px}
+.line .q button{width:28px;height:28px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:16px;line-height:1;cursor:pointer}
+.line .q b{font-size:13.5px;min-width:16px;text-align:center}
+.total{display:flex;justify-content:space-between;font-weight:900;font-size:15.5px;padding:16px 0 4px}
+.ship{font-size:12px;color:var(--muted);padding-bottom:10px}
+footer{text-align:center;color:var(--muted);font-size:11.5px;padding:26px 0 8px;line-height:1.9}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><div class="logo">🏠</div> حاجاتك عندنا</div>
+      <select class="gov" id="gov"></select>
+    </div>
+    <div class="note">توصيل لكل المحافظات · الدفع عند الاستلام</div>
+    <div class="search" id="searchBox">
+      <span>🔍</span>
+      <input id="q" placeholder="بتدور على إيه النهاردة؟" oninput="renderStore()">
+    </div>
+  </div>
+</header>
+
+<div id="tab-store" class="wrap">
+  <div class="cats" id="cats"></div>
+  <div id="store"></div>
+  <footer>حاجاتك عندنا · كل اللي البيت محتاجه في مكان واحد<br>الأسعار بالجنيه المصري</footer>
+</div>
+
+<div id="tab-ads" class="wrap hide">
+  <h2 style="margin:16px 0 12px">إعلاناتي</h2>
+  <div class="panel2"><p>الإعلان بيتنشر 15 يوم بـ100 جنيه. أول ما الدفع يتأكد، الإعلان ينشر تلقائي من غير مراجعة.</p></div>
+  <div class="panel2">
+    <h3 style="margin-top:0">إعلان جديد</h3>
+    <div class="field"><label>عنوان الإعلان</label><input id="adTitle" placeholder="مثال: تخفيضات على الأدوات الكهربائية"></div>
+    <div class="field"><label>التفاصيل</label><textarea id="adBody" rows="3" placeholder="اكتب اللي عايز الناس تعرفه"></textarea></div>
+    <button class="btn" onclick="payAd()">ادفع 100 جنيه وانشر</button>
+  </div>
+  <h3>الإعلانات</h3>
+  <div id="adList"></div>
+</div>
+
+<div id="tab-ref" class="wrap hide">
+  <h2 style="margin:16px 0 12px">الإحالات</h2>
+  <div class="panel2">
+    <p>كل ما إحالاتك توصل <b>1000</b> تاخد <b>300 جنيه</b>. وكل ما توصل <b>10,000</b> تترقى <b>مشرف</b>.</p>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:14px">
+      <div style="flex:1;background:var(--green-l);border-radius:12px;padding:14px;text-align:center;font-weight:900;letter-spacing:2px" id="refCode">REDA300</div>
+      <button class="btn" style="width:auto;padding:14px 18px" onclick="copyRef()">نسخ</button>
+    </div>
+  </div>
+  <div class="panel2">
+    <div style="display:flex;justify-content:space-between;text-align:center;margin-bottom:14px">
+      <div><div class="big" id="refCount">0</div><div class="unit">إحالة</div></div>
+      <div><div class="big" id="refEarn">0</div><div class="unit">جنيه مكسوبة</div></div>
+      <div><div class="big" id="refLevel" style="font-size:18px">عضو</div><div class="unit">مستواك</div></div>
+    </div>
+    <div style="height:10px;background:#EDF1EF;border-radius:99px;overflow:hidden">
+      <div id="refBar" style="height:100%;width:0%;background:var(--green);border-radius:99px;transition:width .3s"></div>
+    </div>
+    <div class="unit" style="margin-top:8px" id="refHint">فاضل 1000 إحالة على أول 300 جنيه</div>
+  </div>
+  <button class="btn line" onclick="demoRef()">تجربة: أضف إحالة (للعرض بس)</button>
+  <div id="refList" style="margin-top:12px"></div>
+</div>
+
+<div id="tab-me" class="wrap hide">
+  <h2 style="margin:16px 0 12px">حسابي</h2>
+  <div class="panel2">
+    <div class="unit">رصيد المحفظة</div>
+    <div class="big" id="wallet">0 جنيه</div>
+    <p style="margin-top:8px">محفظتك انت بس اللي تشوفها وتتحكم فيها.</p>
+  </div>
+  <h3>آخر الحركات</h3>
+  <div class="panel2" id="txList"><div class="empty">مفيش حركات لسه</div></div>
+  <h3>الشكاوى</h3>
+  <div class="panel2">
+    <div class="field"><label>اكتب شكوتك</label><textarea id="cmpBody" rows="2" placeholder="إيه المشكلة؟"></textarea></div>
+    <button class="btn line" onclick="addComplaint()">إرسال الشكوى</button>
+  </div>
+  <div id="cmpList"></div>
+  <h3>المشرفين</h3>
+  <div class="panel2">
+    <div class="tx"><span>reda elzoghby Hassan</span><span class="badge ok">المالك</span></div>
+    <div class="tx"><span>لسه مفيش مشرفين</span><span class="badge wait">فاضي</span></div>
+  </div>
+</div>
+
+<div class="cartbar" id="bar">
+  <b id="barTotal">0 جنيه</b>
+  <button onclick="openCart()">اعرض السلة</button>
+</div>
+
+<div class="panel" id="panel" onclick="if(event.target.id==='panel')closeCart()">
+  <div class="sheet">
+    <h3>السلة <span onclick="closeCart()">إغلاق ✕</span></h3>
+    <div id="lines"></div>
+    <div class="total"><span>الإجمالي</span><span id="sheetTotal">0 جنيه</span></div>
+    <div class="ship" id="ship"></div>
+    <button class="btn" onclick="alert('دي نسخة تصميم. الطلب هيتوصل بالداتابيز بعد كده.')">إتمام الطلب</button>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="on" id="n-store" onclick="go('store')"><span>🏠</span>المتجر</button>
+  <button id="n-ads" onclick="go('ads')"><span>📣</span>الإعلانات</button>
+  <button id="n-ref" onclick="go('ref')"><span>🎁</span>الإحالات</button>
+  <button id="n-me" onclick="go('me')"><span>👤</span>حسابي</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://ealdbpandwouydhpeakp.supabase.co";
+const SUPABASE_KEY="sb_publishable_b3e0ikMy2pFBeZz4fnCsWg_yKpxaQN2";
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const GOVS=['القاهرة','الجيزة','الإسكندرية','الدقهلية','البحر الأحمر','البحيرة','الفيوم','الغربية','الإسماعيلية','المنوفية','المنيا','القليوبية','الوادي الجديد','السويس','أسوان','أسيوط','بني سويف','بورسعيد','دمياط','الشرقية','جنوب سيناء','كفر الشيخ','مطروح','الأقصر','قنا','شمال سيناء','سوهاج'];
+
+let cats=[], items=[];
+
+let active='all', cart={}, wallet=0, refs=0, ads=[], complaints=[], tx=[];
+const money=n=>n.toLocaleString('ar-EG')+' جنيه';
+const byCat=c=>items.filter(i=>i.cat===c);
+
+document.getElementById('gov').innerHTML=GOVS.map(g=>`<option>${g}</option>`).join('');
+
+function go(t){
+  ['store','ads','ref','me'].forEach(x=>{
+    document.getElementById('tab-'+x).classList.toggle('hide',x!==t);
+    document.getElementById('n-'+x).classList.toggle('on',x===t);
+  });
+  document.getElementById('searchBox').classList.toggle('hide',t!=='store');
+  window.scrollTo(0,0);
+}
+
+function renderCats(){
+  document.getElementById('cats').innerHTML=cats.map(c=>
+    `<button class="chip ${active===c.id?'on':''}" onclick="setCat('${c.id}')">${c.icon} ${c.name}</button>`).join('');
+}
+function setCat(i){active=i;renderCats();renderStore();}
+
+function cardHTML(i){
+  return `<div class="card">
+    ${i.hot?'<div class="tag">الأكثر مبيعًا</div>':''}
+    <div class="thumb">${i.icon}</div>
+    <div class="body">
+      <div class="name">${i.name}</div>
+      <div class="unit">${i.unit}</div>
+      <div class="row"><div class="price">${money(i.price)}</div>
+      <button class="add" onclick="add('${i.id}')">+</button></div>
+    </div></div>`;
+}
+
+function renderStore(){
+  const q=document.getElementById('q').value.trim();
+  const box=document.getElementById('store');
+  if(q){
+    const list=items.filter(i=>i.name.includes(q));
+    box.innerHTML=`<div class="sec"><h2>نتايج البحث</h2><span>${list.length} صنف</span></div>
+      <div class="grid">${list.length?list.map(cardHTML).join(''):'<div class="empty">مفيش حاجة بالاسم ده</div>'}</div>`;
+    return;
+  }
+  if(active!=='all'){
+    const c=cats.find(x=>x.id===active), list=byCat(active);
+    box.innerHTML=`<div class="sec"><h2>${c.icon} ${c.name}</h2><span>${list.length} صنف</span></div>
+      <div class="grid">${list.map(cardHTML).join('')}</div>`;
+    return;
+  }
+  box.innerHTML=cats.filter(c=>c.id!=='all').map(c=>{
+    const list=byCat(c.id);
+    return `<div class="sec"><h2>${c.icon} ${c.name}</h2><span>${list.length} صنف</span></div>
+      <div class="grid">${list.map(cardHTML).join('')}</div>`;
+  }).join('');
+}
+
+function add(i){cart[i]=(cart[i]||0)+1;paint();}
+function dec(i){cart[i]--;if(cart[i]<=0)delete cart[i];paint();}
+
+function totals(){
+  const count=Object.values(cart).reduce((a,b)=>a+b,0);
+  const total=Object.entries(cart).reduce((s,[i,q])=>s+items.find(x=>x.id==i).price*q,0);
+  return {count,total};
+}
+
+function paint(){
+  const {count,total}=totals();
+  document.getElementById('barTotal').textContent=money(total);
+  document.getElementById('sheetTotal').textContent=money(total);
+  document.getElementById('bar').classList.toggle('show',count>0);
+  document.getElementById('ship').textContent = total>=500 ? 'التوصيل مجاني على الطلب ده' : `فاضل ${money(500-total)} وتوصيلك يبقى مجاني`;
+  document.getElementById('lines').innerHTML = count?Object.entries(cart).map(([i,q])=>{
+    const it=items.find(x=>x.id==i);
+    return `<div class="line">
+      <div class="thumb" style="width:44px;height:44px;border-radius:12px;font-size:20px">${it.icon}</div>
+      <div class="t">${it.name}<div class="unit">${money(it.price)}</div></div>
+      <div class="q"><button onclick="dec('${i}')">−</button><b>${q}</b><button onclick="add('${i}')">+</button></div>
+    </div>`;
+  }).join(''):`<div class="empty">السلة فاضية</div>`;
+}
+
+function openCart(){document.getElementById('panel').classList.add('show');paint();}
+function closeCart(){document.getElementById('panel').classList.remove('show');}
+
+function payAd(){
+  const t=document.getElementById('adTitle').value.trim();
+  const b=document.getElementById('adBody').value.trim();
+  if(!t){alert('اكتب عنوان الإعلان الأول');return;}
+  ads.unshift({title:t,body:b,date:new Date().toLocaleDateString('ar-EG')});
+  wallet+=100;
+  tx.unshift({label:'إعلان: '+t,amount:100,date:new Date().toLocaleDateString('ar-EG')});
+  document.getElementById('adTitle').value='';document.getElementById('adBody').value='';
+  renderAds();renderMe();
+  alert('تم الدفع ونشر الإعلان تلقائيًا، والـ100 جنيه اتسجلوا في محفظتك.');
+}
+
+function renderAds(){
+  document.getElementById('adList').innerHTML=ads.length?ads.map(a=>`
+    <div class="panel2">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <b style="font-size:14px">${a.title}</b><span class="badge ok">منشور</span></div>
+      <p>${a.body||''}</p>
+      <div class="unit" style="margin-top:8px">${a.date} · 15 يوم · 100 جنيه</div>
+    </div>`).join(''):`<div class="empty">لسه مفيش إعلانات. اعمل أول إعلان من فوق.</div>`;
+}
+
+function copyRef(){
+  if(navigator.clipboard){navigator.clipboard.writeText('REDA300');}
+  alert('الكود اتنسخ: REDA300');
+}
+
+function renderRef(){
+  const earned=Math.floor(refs/1000)*300, toNext=1000-(refs%1000);
+  const level=refs>=10000?'مشرف':(refs>=1000?'عضو مميز':'عضو');
+  document.getElementById('refCount').textContent=refs.toLocaleString('ar-EG');
+  document.getElementById('refEarn').textContent=earned.toLocaleString('ar-EG');
+  document.getElementById('refLevel').textContent=level;
+  document.getElementById('refBar').style.width=(refs>=10000?100:Math.min(100,(refs%1000)/10))+'%';
+  document.getElementById('refHint').textContent=refs>=10000?'مبروك، انت مشرف دلوقتي'
+    :`فاضل ${toNext.toLocaleString('ar-EG')} إحالة على ${(earned+300).toLocaleString('ar-EG')} جنيه`;
+  document.getElementById('refList').innerHTML=refs>0
+    ? `<div class="panel2"><div class="tx"><span>إجمالي إحالاتك</span><b>${refs.toLocaleString('ar-EG')}</b></div>
+       <div class="tx"><span>عدد الدفعات اللي استلمتها</span><b>${Math.floor(refs/1000)}</b></div></div>`
+    : `<div class="empty">لسه مفيش إحالات. ابعت الكود لأصحابك.</div>`;
+}
+
+function demoRef(){
+  refs++;
+  if(refs%1000===0){
+    wallet+=300;
+    tx.unshift({label:'مكافأة إحالات ('+refs.toLocaleString('ar-EG')+')',amount:300,date:new Date().toLocaleDateString('ar-EG')});
+    renderMe();
+  }
+  renderRef();
+}
+
+function addComplaint(){
+  const v=document.getElementById('cmpBody').value.trim();
+  if(!v){alert('اكتب الشكوى الأول');return;}
+  complaints.unshift({body:v,date:new Date().toLocaleDateString('ar-EG')});
+  document.getElementById('cmpBody').value='';
+  renderMe();
+}
+
+function renderMe(){
+  document.getElementById('wallet').textContent=money(wallet);
+  document.getElementById('txList').innerHTML=tx.length?tx.map(t=>`
+    <div class="tx"><span>${t.label}<div class="unit">${t.date}</div></span><b>+ ${money(t.amount)}</b></div>`).join('')
+    :`<div class="empty">مفيش حركات لسه</div>`;
+  document.getElementById('cmpList').innerHTML=complaints.length?complaints.map(c=>`
+    <div class="panel2"><div style="display:flex;justify-content:space-between;gap:10px"><b style="font-size:13.5px">${c.body}</b><span class="badge wait">جديدة</span></div>
+    <div class="unit" style="margin-top:6px">${c.date}</div></div>`).join(''):'';
+}
+
+renderAds();renderMe();renderRef();paint();
+
+async function load(){
+  document.getElementById('store').innerHTML='<div class="empty">جاري تحميل المنتجات…</div>';
+  try{
+    const c=await db.from('categories').select('*').order('sort');
+    const pr=await db.from('products').select('*').eq('is_active',true).order('category').order('name');
+    if(c.error||pr.error){throw new Error((c.error&&c.error.message)||(pr.error&&pr.error.message));}
+    cats=[{id:'all',name:'كل الأقسام',icon:'🧺'}].concat((c.data||[]).map(x=>({id:x.key,name:x.name,icon:x.icon||'•'})));
+    items=(pr.data||[]).map(x=>({id:x.id,cat:x.category,name:x.name,unit:x.unit||'',price:Number(x.price),icon:x.icon||'📦',hot:!!x.is_hot}));
+    renderCats();renderStore();
+  }catch(e){
+    document.getElementById('store').innerHTML='<div class="empty">مش قادر أوصل للداتابيز.<br>'+e.message+'</div>';
+  }
+}
+load();
+</script>
+</body>
+</html>
