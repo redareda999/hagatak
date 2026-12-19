@@ -207,6 +207,10 @@ h3{font-size:15px;margin:18px 0 10px;font-weight:900}
 .wtx .amt{font-weight:900}
 .wtx .amt.in{color:#0F7B45}
 .wtx .amt.out{color:#B3261E}
+.trustcard{background:#fff;border:1px solid #CFE0F5;border-radius:14px;padding:12px 13px;font-size:13px;font-weight:800;line-height:1.9;color:#0F1B2D;box-shadow:0 2px 10px rgba(15,27,45,.05)}
+.trustcard p{display:flex;gap:8px;align-items:flex-start;margin:0}
+.trustcard p+p{margin-top:8px}
+.trustcard .tk{flex:0 0 auto;color:#1358A8;font-size:13px;line-height:1.9}
 .confirmbox{border:1px dashed #B9CCE7;background:#F5F9FF;border-radius:13px;padding:12px;margin-top:10px;font-size:12.5px;line-height:1.85;color:#26405F;font-weight:700}
 
 /* ===== support footer ===== */
@@ -253,6 +257,10 @@ h3{font-size:15px;margin:18px 0 10px;font-weight:900}
 </header>
 
 <div id="tab-store" class="wrap">
+  <div class="trustcard" style="margin:14px 0 0">
+    <p><span class="tk">✓</span><span>التعامل مباشرة بينك وبين التاجر — والدفع عند الاستلام. الموقع مش بياخد أي فلوس.</span></p>
+    <p><span class="tk">✓</span><span>الموقع مجاني بالكامل للتجار والمشتريين — من غير رسوم ولا عمولة.</span></p>
+  </div>
   <div class="banner" id="banner" onscroll="bannerDots()">
     <div class="slide s1" onclick="go('store')">
       <h4>كل احتياجات البيت في مكان واحد</h4>
@@ -484,6 +492,10 @@ h3{font-size:15px;margin:18px 0 10px;font-weight:900}
       <div class="field"><label>ملاحظات (اختياري)</label><input id="oNote" placeholder="أي حاجة تحب تقولها"></div>
     </div>
     <div id="refWarn">في السلة منتج للعرض بس — شيله عشان تقدر تأكد الطلب.</div>
+    <div class="trustcard" style="margin:12px 0">
+      <p><span class="tk">✓</span><span>التعامل مباشرة بينك وبين التاجر — والدفع عند الاستلام. الموقع مش بياخد أي فلوس.</span></p>
+      <p><span class="tk">✓</span><span>الموقع مجاني بالكامل للتجار والمشتريين — من غير رسوم ولا عمولة.</span></p>
+    </div>
     <button class="btn" id="orderBtn" onclick="placeOrder()">تأكيد الطلب</button>
     <div id="doneBox" style="display:none"></div>
   </div>
