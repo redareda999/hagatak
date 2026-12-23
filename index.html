@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0A2E63">
 <title>حاجاتك عندنا</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8F%A0%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -394,9 +395,9 @@ h3{font-size:15px;margin:18px 0 10px;font-weight:900}
   </div>
   <div class="panel2">
     <div class="unit" style="font-weight:800">كودك</div>
-    <div style="background:var(--blue-l);border-radius:12px;padding:12px;text-align:center;font-weight:900;letter-spacing:2px;margin-top:6px;color:var(--blue-d)" id="refCode">REDA300</div>
+    <div style="background:var(--blue-l);border-radius:12px;padding:12px;text-align:center;font-weight:900;letter-spacing:2px;margin-top:6px;color:var(--blue-d)" id="refCode">—</div>
     <div class="unit" style="margin-top:14px;font-weight:800">لينك الدعوة</div>
-    <div id="refLink" style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:6px;font-size:12px;word-break:break-all;direction:ltr;text-align:left">https://redareda999.github.io/hagatak/?ref=REDA300</div>
+    <div id="refLink" style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:6px;font-size:12px;word-break:break-all;direction:ltr;text-align:left">سجل دخول عشان يطلع لينكك</div>
     <div style="display:flex;gap:10px;margin-top:12px">
       <button class="btn" onclick="copyRef()">انسخ اللينك</button>
       <button class="btn line" style="margin-top:0" onclick="shareRef()">ابعت اللينك</button>
@@ -612,6 +613,7 @@ const CONTACT_EMAIL="msat95626@gmail.com";
 const CONTACT_WA_SHOW="0122 469 3439";
 const money=n=>Number(n||0).toLocaleString('ar-EG')+' جنيه';
 const moneyC=n=>Number(n||0).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
 const ARN=s=>String(s==null?'':s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/[\u0624\u0626]/g,'\u0621').replace(/\s+/g,' ').trim();
 const byCat=c=>items.filter(i=>i.cat===c);
 
@@ -713,10 +715,10 @@ function cardHTML(i){
   const cta = i.ref ? '<span class="refchip">عرض فقط</span>' : `<button class="add" onclick="event.stopPropagation();add('${i.id}')" aria-label="أضف للسلة">+</button>`;
   return `<div class="card" onclick="openPdp('${i.id}')">
     ${i.hot?'<div class="tag">الأكثر مبيعًا</div>':(off?'<div class="tag sale">خصم</div>':'')}
-    <div class="thumb">${i.img?`<img src="${i.img}" alt="${i.name}" loading="lazy" onerror="this.remove()">`:''}<span class="ic">${i.icon||'📦'}</span></div>
+    <div class="thumb">${i.img?`<img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy" onerror="this.remove()">`:''}<span class="ic">${i.icon||'📦'}</span></div>
     <div class="body">
-      <div class="name">${i.name}</div>
-      <div class="unit">${i.unit}</div>
+      <div class="name">${esc(i.name)}</div>
+      <div class="unit">${esc(i.unit)}</div>
       <div class="row"><div class="price">${moneyC(i.price)}${off?`<span class="oldp">${money(i.old)}</span>`:''}</div>
       ${cta}</div>
     </div></div>`;
@@ -729,15 +731,15 @@ function openPdp(id){
     ? '<button class="btn" style="margin-top:12px;background:#E8ECF3;color:#7C8AA0;cursor:default" disabled>عرض فقط — مش متاح للطلب</button>'
     : `<button class="btn" style="margin-top:14px" onclick="add('${it.id}');closePdp();openCart();">أضف للسلة</button>`;
   document.getElementById('pdpBody').innerHTML=`
-    <h3>${it.name} <span onclick="closePdp()">إغلاق ✕</span></h3>
+    <h3>${esc(it.name)} <span onclick="closePdp()">إغلاق ✕</span></h3>
     <div style="height:240px;border-radius:14px;background:#fff;border:1px solid #E9EDF4;display:flex;align-items:center;justify-content:center;font-size:76px;overflow:hidden">
-      ${it.img?`<img src="${it.img}" alt="${it.name}" style="width:100%;height:100%;object-fit:contain;padding:6px">`:(it.icon||'📦')}
+      ${it.img?`<img src="${esc(it.img)}" alt="${esc(it.name)}" style="width:100%;height:100%;object-fit:contain;padding:6px">`:(it.icon||'📦')}
     </div>
-    <div style="font-size:18px;font-weight:900;margin-top:14px">${it.name}</div>
-    <div class="unit">${it.unit}</div>
+    <div style="font-size:18px;font-weight:900;margin-top:14px">${esc(it.name)}</div>
+    <div class="unit">${esc(it.unit)}</div>
     <div style="margin-top:10px;font-size:19px;font-weight:900;color:var(--blue-d)">${money(it.price)}
       ${off?`<span style="color:var(--muted);font-size:13px;text-decoration:line-through;font-weight:700;margin-inline-start:8px">${money(it.old)}</span>`:''}</div>
-    <p style="margin-top:12px;font-size:13.5px;line-height:1.95;color:#3c4a45">${it.desc||(it.ref?'':'منتج من حاجاتك عندنا، بيوصل لحد باب البيت.')}</p>
+    <p style="margin-top:12px;font-size:13.5px;line-height:1.95;color:#3c4a45">${it.desc?esc(it.desc):(it.ref?'':'منتج من حاجاتك عندنا، بيوصل لحد باب البيت.')}</p>
     ${pdpCta}`;
   document.getElementById('pdp').classList.add('show');
 }
@@ -789,7 +791,7 @@ function dec(i){cart[i]--;if(cart[i]<=0)delete cart[i];paint();}
 
 function totals(){
   const count=Object.values(cart).reduce((a,b)=>a+b,0);
-  const total=Object.entries(cart).reduce((s,[i,q])=>s+items.find(x=>x.id==i).price*q,0);
+  const total=Object.entries(cart).reduce((s,[i,q])=>{const it=items.find(x=>x.id==i);return s+(it?Number(it.price)*q:0);},0);
   return {count,total};
 }
 
@@ -801,6 +803,7 @@ function paint(){
   const cb=document.getElementById('cartCount');
   if(cb){ cb.textContent=count; cb.classList.toggle('show',count>0); }
   const hasItems=count>0;
+  const dbx=document.getElementById('doneBox'); if(dbx&&hasItems) dbx.style.display='none';
   const cf=document.getElementById('checkoutForm');
   if(cf) cf.style.display=hasItems?'block':'none';
   const ob=document.getElementById('orderBtn');
@@ -811,10 +814,10 @@ function paint(){
   if(ship) ship.textContent = total>=500 ? 'التوصيل مجاني على الطلب ده 🚚' : `فاضل ${money(500-total)} وتوصيلك يبقى مجاني`;
   const lines=document.getElementById('lines');
   if(lines) lines.innerHTML = count?Object.entries(cart).map(([i,q])=>{
-    const it=items.find(x=>x.id==i);
+    const it=items.find(x=>x.id==i); if(!it) return '';
     return `<div class="cline">
       <div class="thumb" style="width:44px;height:44px;border-radius:10px;font-size:18px;flex:0 0 auto">${it.img?`<img src="${it.img}" alt="" loading="lazy" onerror="this.remove()">`:''}<span class="ic">${it.icon||'📦'}</span></div>
-      <div class="t">${it.name}<div class="unit">${money(it.price)}</div></div>
+      <div class="t">${esc(it.name)}<div class="unit">${money(it.price)}</div></div>
       <div class="q"><button onclick="dec('${i}')">−</button><b>${q}</b><button onclick="add('${i}')">+</button></div>
     </div>`;
   }).join(''):`<div class="empty">السلة فاضية</div>`;
@@ -916,15 +919,15 @@ function renderAds(){
     el.innerHTML=ads.length?ads.map(a=>`
       <div class="panel2">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px">
-          <b style="font-size:13.5px">${a.title}</b><span class="badge ${adBadge(a.status)}">${a.status||'بانتظار الدفع'}</span></div>
-        <p>${a.body||''}</p>
+          <b style="font-size:13.5px">${esc(a.title)}</b><span class="badge ${adBadge(a.status)}">${a.status||'بانتظار الدفع'}</span></div>
+        <p>${esc(a.body||'')}</p>
         <div class="unit" style="margin-top:8px">${new Date(a.created_at).toLocaleDateString('ar-EG')} · ${a.days||15} يوم · ${money(Number(a.price||100))}</div>
       </div>`).join(''):`<div class="empty">لسه مفيش إعلانات. اعمل أول إعلان من فوق.</div>`;
   }
   const strip=document.getElementById('adsStrip');
   if(strip){
     const live=ads.filter(a=>a.status==='منشور').slice(0,4);
-    strip.innerHTML=live.length?'<div class="sec"><h2>📣 إعلانات</h2><button class="more" onclick="go(\'ads\')">كل الإعلانات ›</button></div>'+live.map(a=>`<div class="adcard"><b>${a.title}</b><p>${a.body||''}</p></div>`).join(''):'';
+    strip.innerHTML=live.length?'<div class="sec"><h2>📣 إعلانات</h2><button class="more" onclick="go(\'ads\')">كل الإعلانات ›</button></div>'+live.map(a=>`<div class="adcard"><b>${esc(a.title)}</b><p>${esc(a.body||'')}</p></div>`).join(''):'';
   }
 }
 async function loadAds(){
@@ -1014,7 +1017,12 @@ async function addComplaint(){
   alert('وصلتنا شكوتك ✅ هنرد عليك في أقرب وقت.');
 }
 async function loadComplaints(){
-  try{ const r=await db.from('complaints').select('*').order('created_at',{ascending:false}).limit(50); complaints=r.data||[]; }
+  try{
+    if(myRole!=='owner'&&!authState.user){ complaints=[]; renderMe(); return; }
+    let q=db.from('complaints').select('*').order('created_at',{ascending:false}).limit(50);
+    if(myRole!=='owner') q=q.eq('user_id',authState.user.id);
+    const r=await q; complaints=r.data||[];
+  }
   catch(e){ complaints=[]; }
   renderMe();
 }
@@ -1042,9 +1050,9 @@ function renderMe(){
   if(!cl) return;
   cl.innerHTML=complaints.length?complaints.map(c=>`
     <div class="panel2"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
-      <b style="font-size:13px">${c.body}</b>
+      <b style="font-size:13px">${esc(c.body)}</b>
       <span class="badge ${c.status==='تم الحل'?'ok':'wait'}">${c.status||'جديدة'}</span></div>
-    ${c.reply?`<div class="unit" style="margin-top:8px;color:var(--blue-d);font-weight:800">رد الإدارة: ${c.reply}</div>`:''}
+    ${c.reply?`<div class="unit" style="margin-top:8px;color:var(--blue-d);font-weight:800">رد الإدارة: ${esc(c.reply)}</div>`:''}
     <div class="unit" style="margin-top:6px">${new Date(c.created_at).toLocaleString('ar-EG')}</div></div>`).join(''):'';
 }
 
@@ -1232,7 +1240,7 @@ async function loadOwnerAds(){
   el.innerHTML=list.map(a=>{
     const st=a.status||'بانتظار الدفع';
     const pub = st==='منشور';
-    return '<div class="tx" style="align-items:flex-start"><span><b>'+a.title+'</b><div class="unit">'+st+' · '+money(Number(a.price||100))+' · '+new Date(a.created_at).toLocaleDateString('ar-EG')+'</div></span>'+
+    return '<div class="tx" style="align-items:flex-start"><span><b>'+esc(a.title)+'</b><div class="unit">'+st+' · '+money(Number(a.price||100))+' · '+new Date(a.created_at).toLocaleDateString('ar-EG')+'</div></span>'+
       '<span style="display:flex;gap:6px">'+
       (pub?'':'<button class="btn" style="width:auto;padding:7px 10px;margin:0" onclick="publishAd('+a.id+')">انشر</button>')+
       '<button class="btn line" style="width:auto;padding:7px 10px;margin:0" onclick="deleteAd('+a.id+')">حذف</button></span></div>';
@@ -1259,8 +1267,8 @@ async function loadOwnerCmp(){
   if(!list.length){ el.innerHTML='<div class="empty">مفيش شكاوى.</div>'; return; }
   el.innerHTML=list.map(c=>{
     const done=(c.status==='تم الحل');
-    return '<div class="tx" style="align-items:flex-start"><span>'+c.body+
-      '<div class="unit">'+(c.status||'جديدة')+(c.reply?' · ردك: '+c.reply:'')+'</div></span>'+
+    return '<div class="tx" style="align-items:flex-start"><span>'+esc(c.body)+
+      '<div class="unit">'+esc(c.status||'جديدة')+(c.reply?' · ردك: '+esc(c.reply):'')+'</div></span>'+
       (done?'':'<button class="btn" style="width:auto;padding:7px 10px;margin:0" onclick="resolveComplaint('+c.id+')">رد وإغلاق</button>')+
       '</div>';
   }).join('');
@@ -1384,7 +1392,7 @@ async function loadMerchantOrders(){
     const mine=rows.filter(x=>x.order_code===od.code);
     const st=od.status||'جديد';
     if(st==='جديد') nw++;
-    const itemsHTML=mine.map(x=>`<div class="tx"><span>${x.name}</span><b>×${x.qty} — ${money(Number(x.price)*x.qty)}</b></div>`).join('');
+    const itemsHTML=mine.map(x=>`<div class="tx"><span>${esc(x.name)}</span><b>×${x.qty} — ${money(Number(x.price)*x.qty)}</b></div>`).join('');
     const idx=STAGES.indexOf(st);
     const next=idx>=0&&idx<STAGES.length-1?STAGES[idx+1]:null;
     return '<div class="panel2">'+
@@ -1544,7 +1552,7 @@ function renderMer(){
     return;
   }
   box.innerHTML=`<div class="panel2">
-      <div class="tx"><span><b>${merchant.shop_name}</b><div class="unit">${merchant.phone||''} · ${merchant.area||''}</div></span>
+      <div class="tx"><span><b>${esc(merchant.shop_name)}</b><div class="unit">${esc(merchant.phone||'')} · ${esc(merchant.area||'')}</div></span>
       <span class="badge ${merchant.status==='مفعل'?'ok':'wait'}">${merchant.status}</span></div>
     </div>
     <div id="merNew" class="notice" style="display:none"></div>
@@ -1623,7 +1631,7 @@ async function loadMyProducts(){
   const r=await db.from('products').select('*').eq('merchant_id',merchant.id).order('created_at',{ascending:false});
   const list=r.data||[];
   el.innerHTML=list.length?list.map(x=>`
-    <div class="tx"><span>${x.name}<div class="unit">${x.unit||''} · ${money(Number(x.price))} · ${x.is_active?'ظاهر':'مخفي'}</div></span>
+    <div class="tx"><span>${esc(x.name)}<div class="unit">${esc(x.unit||'')} · ${money(Number(x.price))} · ${x.is_active?'ظاهر':'مخفي'}</div></span>
     <button class="btn line" style="width:auto;padding:8px 12px;margin:0" onclick="toggleProduct('${x.id}',${!!x.is_active})">${x.is_active?'اخفي':'اظهر'}</button></div>`).join('')
     :`<div class="empty">لسه مضفتش منتجات. ضيف أول منتج من تحت.</div>`;
 }
@@ -1672,7 +1680,7 @@ async function load(){
     if(c.error||pr.error){throw new Error((c.error&&c.error.message)||(pr.error&&pr.error.message));}
     cats=[{id:'all',name:'كل الأقسام',icon:'🧺'}].concat((c.data||[]).map(x=>({id:x.key,name:x.name,icon:x.icon||'•'})));
     items=(pr.data||[]).map(function(x){
-      var o=(typeof CFG!=='undefined'&&CFG[x.name])?CFG[x.name]:null;
+      var o=(!x.merchant_id&&typeof CFG!=='undefined'&&CFG[x.name])?CFG[x.name]:null;
       return {id:x.id,ref:!!o,cat:x.category,name:(o&&o.n)||x.name,unit:(o&&o.u)||x.unit||'',price:(o&&o.p)||Number(x.price),icon:x.icon||'📦',hot:!!x.is_hot,img:x.image_url||(o&&o.i)||null,desc:x.description||null,old:x.old_price?Number(x.old_price):null,mer:x.merchant_id||null};
     });
     renderCats();renderSections();renderStore();
