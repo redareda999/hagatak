@@ -774,7 +774,7 @@ function renderStore(){
     return `<div class="sec"><h2>${c.icon} ${c.name}</h2>
       <button class="more" onclick="setCat('${c.id}')">عرض الكل (${list.length}) ›</button></div>
       <div class="grid">${list.slice(0,6).map(cardHTML).join('')}</div>`;
-  }).join('')+`<div style="margin:16px 0 4px"><button class="btn line" onclick="go('sec')">شوف كل الأقسام (${cats.length-1}) ›</button></div>`;
+  }).join('')+`<div style="margin:16px 0 4px"><button class="btn line" onclick="go('sec')">شوف كل الأقسام (${cats.filter(c=>c.id!=='all'&&byCat(c.id).length).length}) ›</button></div>`;
 }
 
 let _toastT=null;
