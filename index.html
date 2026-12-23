@@ -607,12 +607,13 @@ let cats=[], items=[];
 const authState={user:null};
 let merchant=null;
 let active='all', cart={}, wallet=0, refs=0, ads=[], complaints=[], tx=[];
+const CART_KEY='hagatak_cart_v1';
 const SHOP_PHONE="201224693439";
 const SHOP_PHONE_SHOW="0122 469 3439";
 const CONTACT_EMAIL="msat95626@gmail.com";
 const CONTACT_WA_SHOW="0122 469 3439";
-const money=n=>Number(n||0).toLocaleString('ar-EG')+' جنيه';
-const moneyC=n=>Number(n||0).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م';
+const money=n=>Number(n||0).toLocaleString('en-US')+' جنيه';
+const moneyC=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2})+' ج.م';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
 const ARN=s=>String(s==null?'':s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/[\u0624\u0626]/g,'\u0621').replace(/\s+/g,' ').trim();
 const byCat=c=>items.filter(i=>i.cat===c);
@@ -796,6 +797,7 @@ function totals(){
 }
 
 function paint(){
+  try{ localStorage.setItem(CART_KEY,JSON.stringify(cart)); }catch(e){}
   const {count,total}=totals();
   const bt=document.getElementById('barTotal'); if(bt) bt.textContent=money(total);
   const st=document.getElementById('sheetTotal'); if(st) st.textContent=money(total);
@@ -921,7 +923,7 @@ function renderAds(){
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px">
           <b style="font-size:13.5px">${esc(a.title)}</b><span class="badge ${adBadge(a.status)}">${a.status||'بانتظار الدفع'}</span></div>
         <p>${esc(a.body||'')}</p>
-        <div class="unit" style="margin-top:8px">${new Date(a.created_at).toLocaleDateString('ar-EG')} · ${a.days||15} يوم · ${money(Number(a.price||100))}</div>
+        <div class="unit" style="margin-top:8px">${new Date(a.created_at).toLocaleDateString('ar-EG-u-nu-latn')} · ${a.days||15} يوم · ${money(Number(a.price||100))}</div>
       </div>`).join(''):`<div class="empty">لسه مفيش إعلانات. اعمل أول إعلان من فوق.</div>`;
   }
   const strip=document.getElementById('adsStrip');
@@ -991,16 +993,16 @@ function renderRef(){
   if(codeEl) codeEl.textContent = myRefCode || '—';
   const linkEl=document.getElementById('refLink');
   if(linkEl) linkEl.textContent = myRefCode ? refLink() : 'سجل دخول عشان يطلع لينكك';
-  const rc=document.getElementById('refCount'); if(rc) rc.textContent=refs.toLocaleString('ar-EG');
-  const re=document.getElementById('refEarn'); if(re) re.textContent=earned.toLocaleString('ar-EG');
+  const rc=document.getElementById('refCount'); if(rc) rc.textContent=refs.toLocaleString('en-US');
+  const re=document.getElementById('refEarn'); if(re) re.textContent=earned.toLocaleString('en-US');
   const rl=document.getElementById('refLevel'); if(rl) rl.textContent=level;
   const rb=document.getElementById('refBar'); if(rb) rb.style.width=(refs>=10000?100:Math.min(100,(refs%1000)/10))+'%';
   const rh=document.getElementById('refHint');
   if(rh) rh.textContent = !myRefCode ? 'سجل دخول عشان تبدأ تجيب إحالات.'
-    : (refs>=10000?'مبروك، انت مشرف دلوقتي':`فاضل ${toNext.toLocaleString('ar-EG')} إحالة على ${(earned+300).toLocaleString('ar-EG')} جنيه`);
+    : (refs>=10000?'مبروك، انت مشرف دلوقتي':`فاضل ${toNext.toLocaleString('en-US')} إحالة على ${(earned+300).toLocaleString('en-US')} جنيه`);
   const rlist=document.getElementById('refList');
   if(rlist) rlist.innerHTML=refs>0
-    ? `<div class="panel2"><div class="tx"><span>إجمالي إحالاتك</span><b>${refs.toLocaleString('ar-EG')}</b></div>
+    ? `<div class="panel2"><div class="tx"><span>إجمالي إحالاتك</span><b>${refs.toLocaleString('en-US')}</b></div>
        <div class="tx"><span>عدد الدفعات اللي استلمتها</span><b>${Math.floor(refs/1000)}</b></div></div>`
     : `<div class="empty">لسه مفيش إحالات. ابعت اللينك لأصحابك وأول واحدة هتظهر هنا.</div>`;
 }
@@ -1042,7 +1044,7 @@ async function trackOrder(){
   const o=data[0];
   out.innerHTML='<div class="done"><div style="font-size:16px;font-weight:900;color:var(--blue-d)">'+o.status+'</div>'+
     '<div class="unit" style="margin-top:8px">'+money(Number(o.total))+'</div>'+
-    '<div class="unit">'+new Date(o.created_at).toLocaleString('ar-EG')+'</div></div>';
+    '<div class="unit">'+new Date(o.created_at).toLocaleString('ar-EG-u-nu-latn')+'</div></div>';
 }
 
 function renderMe(){
@@ -1053,7 +1055,7 @@ function renderMe(){
       <b style="font-size:13px">${esc(c.body)}</b>
       <span class="badge ${c.status==='تم الحل'?'ok':'wait'}">${c.status||'جديدة'}</span></div>
     ${c.reply?`<div class="unit" style="margin-top:8px;color:var(--blue-d);font-weight:800">رد الإدارة: ${esc(c.reply)}</div>`:''}
-    <div class="unit" style="margin-top:6px">${new Date(c.created_at).toLocaleString('ar-EG')}</div></div>`).join(''):'';
+    <div class="unit" style="margin-top:6px">${new Date(c.created_at).toLocaleString('ar-EG-u-nu-latn')}</div></div>`).join(''):'';
 }
 
 /* ===== أرقام المحافظ ===== */
@@ -1184,7 +1186,7 @@ function renderWalletPanel(){
   h+= list.length? list.map(function(t){
     const inOut = t.kind==='deposit';
     const st = t.status==='confirmed' ? '<span class="badge ok">مؤكد</span>' : '<span class="badge wait">مستني تأكيد</span>';
-    const dt = new Date(t.created_at).toLocaleString('ar-EG');
+    const dt = new Date(t.created_at).toLocaleString('ar-EG-u-nu-latn');
     return '<div class="wtx"><span><b>'+ (inOut?'إيداع':'سحب') +'</b> '+(t.method?('· '+t.method):'')+
       '<div class="unit">'+dt+(t.note?(' · '+t.note):'')+'</div></span>'+
       '<span style="text-align:center"><span class="amt '+(inOut?'in':'out')+'">'+(inOut?'+':'−')+money(Number(t.amount))+'</span>'+
@@ -1240,7 +1242,7 @@ async function loadOwnerAds(){
   el.innerHTML=list.map(a=>{
     const st=a.status||'بانتظار الدفع';
     const pub = st==='منشور';
-    return '<div class="tx" style="align-items:flex-start"><span><b>'+esc(a.title)+'</b><div class="unit">'+st+' · '+money(Number(a.price||100))+' · '+new Date(a.created_at).toLocaleDateString('ar-EG')+'</div></span>'+
+    return '<div class="tx" style="align-items:flex-start"><span><b>'+esc(a.title)+'</b><div class="unit">'+st+' · '+money(Number(a.price||100))+' · '+new Date(a.created_at).toLocaleDateString('ar-EG-u-nu-latn')+'</div></span>'+
       '<span style="display:flex;gap:6px">'+
       (pub?'':'<button class="btn" style="width:auto;padding:7px 10px;margin:0" onclick="publishAd('+a.id+')">انشر</button>')+
       '<button class="btn line" style="width:auto;padding:7px 10px;margin:0" onclick="deleteAd('+a.id+')">حذف</button></span></div>';
@@ -1683,12 +1685,14 @@ async function load(){
       var o=(!x.merchant_id&&typeof CFG!=='undefined'&&CFG[x.name])?CFG[x.name]:null;
       return {id:x.id,ref:!!o,cat:x.category,name:(o&&o.n)||x.name,unit:(o&&o.u)||x.unit||'',price:(o&&o.p)||Number(x.price),icon:x.icon||'📦',hot:!!x.is_hot,img:x.image_url||(o&&o.i)||null,desc:x.description||null,old:x.old_price?Number(x.old_price):null,mer:x.merchant_id||null};
     });
-    renderCats();renderSections();renderStore();
+    Object.keys(cart).forEach(function(k){ if(!items.some(function(x){return x.id==k;})) delete cart[k]; });
+    renderCats();renderSections();renderStore();paint();
   }catch(e){
     if(box) box.innerHTML='<div class="empty">مش قادر أوصل للداتابيز.<br>'+e.message+'</div>';
   }
 }
 
+try{ var _saved=JSON.parse(localStorage.getItem(CART_KEY)||'{}'); if(_saved&&typeof _saved==='object'&&!Array.isArray(_saved)) cart=_saved; }catch(e){}
 paint();loadWallets();loadAds();loadComplaints();loadRef();
 load();
 refreshAuth();
