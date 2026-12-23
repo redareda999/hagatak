@@ -739,7 +739,7 @@ function openPdp(id){
     <div class="unit">${esc(it.unit)}</div>
     <div style="margin-top:10px;font-size:19px;font-weight:900;color:var(--blue-d)">${money(it.price)}
       ${off?`<span style="color:var(--muted);font-size:13px;text-decoration:line-through;font-weight:700;margin-inline-start:8px">${money(it.old)}</span>`:''}</div>
-    <p style="margin-top:12px;font-size:13.5px;line-height:1.95;color:#3c4a45">${it.desc?esc(it.desc):(it.ref?'':'منتج من حاجاتك عندنا، بيوصل لحد باب البيت.')}</p>
+    ${(it.desc||!it.ref)?`<p style="margin-top:12px;font-size:13.5px;line-height:1.95;color:#3c4a45">${it.desc?esc(it.desc):'منتج من حاجاتك عندنا، بيوصل لحد باب البيت.'}</p>`:''}
     ${pdpCta}`;
   document.getElementById('pdp').classList.add('show');
 }
