@@ -280,7 +280,6 @@ h3{font-size:15px;margin:18px 0 10px;font-weight:900}
   </div>
   <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
 
-  <div class="refnote"><span class="ri">⚠️</span><span><b>نسخة تجريبية:</b> صور وأسعار المنتجات هنا مرجعية من متجر تاني (كارفور) — مش مخزون المحل ومش أسعاره. المنتجات دي <b>للعرض بس</b> ومش بتتباع من هنا.</span></div>
 
   <div class="cats" id="cats"></div>
   <div id="adsStrip"></div>
@@ -475,7 +474,6 @@ h3{font-size:15px;margin:18px 0 10px;font-weight:900}
 <div class="panel" id="panel" onclick="if(event.target.id==='panel')closeCart()">
   <div class="sheet">
     <h3>السلة <span onclick="closeCart()">إغلاق ✕</span></h3>
-    <div class="refnote" style="margin:0 0 10px"><span class="ri">⚠️</span><span>الأسعار والصور <b>مرجعية</b> من متجر تاني — مش مخزون المحل. المنتجات المرجعية للعرض بس.</span></div>
     <div id="lines"></div>
     <div class="total"><span>الإجمالي</span><span id="sheetTotal">0 جنيه</span></div>
     <div class="ship" id="ship"></div>
@@ -728,7 +726,7 @@ function openPdp(id){
   const it=items.find(x=>x.id==id); if(!it) return;
   const off = it.old && it.old>it.price;
   const pdpCta = it.ref
-    ? '<div class="refnote" style="margin-top:12px"><span class="ri">⚠️</span><span>ده منتج مرجعي من متجر تاني — الصورة والسعر للمقارنة بس، ومش متاح للطلب من هنا.</span></div><button class="btn" style="margin-top:12px;background:#E8ECF3;color:#7C8AA0;cursor:default" disabled>عرض فقط — مش متاح للطلب</button>'
+    ? '<button class="btn" style="margin-top:12px;background:#E8ECF3;color:#7C8AA0;cursor:default" disabled>عرض فقط — مش متاح للطلب</button>'
     : `<button class="btn" style="margin-top:14px" onclick="add('${it.id}');closePdp();openCart();">أضف للسلة</button>`;
   document.getElementById('pdpBody').innerHTML=`
     <h3>${it.name} <span onclick="closePdp()">إغلاق ✕</span></h3>
@@ -739,7 +737,7 @@ function openPdp(id){
     <div class="unit">${it.unit}</div>
     <div style="margin-top:10px;font-size:19px;font-weight:900;color:var(--blue-d)">${money(it.price)}
       ${off?`<span style="color:var(--muted);font-size:13px;text-decoration:line-through;font-weight:700;margin-inline-start:8px">${money(it.old)}</span>`:''}</div>
-    <p style="margin-top:12px;font-size:13.5px;line-height:1.95;color:#3c4a45">${it.desc||(it.ref?'بيانات المنتج دي مرجعية من كارفور مصر — مش من مخزون المحل.':'منتج من حاجاتك عندنا، بيوصل لحد باب البيت.')}</p>
+    <p style="margin-top:12px;font-size:13.5px;line-height:1.95;color:#3c4a45">${it.desc||(it.ref?'':'منتج من حاجاتك عندنا، بيوصل لحد باب البيت.')}</p>
     ${pdpCta}`;
   document.getElementById('pdp').classList.add('show');
 }
