@@ -1129,6 +1129,7 @@ function renderAdmin(){
   let h='<h3>🔒 لوحة المالك</h3><div class="panel2" style="border-color:#CFE0F5">'+
         `<div class="tx"><span>${me}<div class="unit">المالك الحالي</div></span><span class="badge ok">المالك</span></div>`+
         '<div class="unit" style="margin-top:8px;line-height:1.9">الشاشة دي للمالك بس. أي حساب تاني مش هيشوفها، والتنفيذ نفسه مرفوض من قاعدة البيانات كمان.</div></div>';
+  h+='<div class="panel2"><h3 style="margin-top:0">الزوار</h3><div id="visitBox"><div class="unit">بنجيب أرقام الزوار...</div></div></div>';
   h+='<div class="panel2"><h3 style="margin-top:0">محفظة الموقع</h3><div id="walletBox"><div class="unit">بنجيب رصيد المحفظة...</div></div></div>';
   h+='<div class="panel2"><h3 style="margin-top:0">المشرفين</h3>';
   h+= sup.length ? sup.map(m=>`<div class="tx"><span>${m.full_name||m.email}<div class="unit">${m.email}${m.invite_status?' · '+(m.invite_status==='pending'?'بانتظار التأكيد':'مؤكد'):''}</div></span>
@@ -1144,7 +1145,7 @@ function renderAdmin(){
   h+='<div class="panel2"><h3 style="margin-top:0">إعلانات مستنية الدفع</h3><div id="ownAds"><div class="unit">بنجيب الإعلانات...</div></div></div>';
   h+='<div class="panel2"><h3 style="margin-top:0">الشكاوى</h3><div id="ownCmp"><div class="unit">بنجيب الشكاوى...</div></div></div>';
   box.innerHTML=h;
-  loadOwnerOrders(); loadOwnerAds(); loadOwnerCmp(); loadSiteWallet();
+  loadOwnerOrders(); loadOwnerAds(); loadOwnerCmp(); loadSiteWallet(); loadOwnerVisits();
 }
 
 function ownerOnly(){
@@ -1231,6 +1232,31 @@ async function confirmWithdraw(id){
   const r=await db.from('site_wallet_tx').update({status:'confirmed',confirmed_at:new Date().toISOString()}).eq('id',id);
   if(r.error){ alert('مش قادر أأكد: '+r.error.message); return; }
   await loadSiteWallet();
+}
+
+async function loadOwnerVisits(){
+  const box=document.getElementById('visitBox');
+  if(!box||myRole!=='owner') return;
+  try{
+    const probe=await db.from('site_visits').select('visitor').limit(1);
+    if(probe.error) throw probe.error;
+    const midnight=new Date(); midnight.setHours(0,0,0,0);
+    const weekAgo=new Date(Date.now()-7*86400000);
+    const t=await db.from('site_visits').select('visitor').gte('created_at',midnight.toISOString()).limit(5000);
+    if(t.error) throw t.error;
+    const w=await db.from('site_visits').select('visitor').gte('created_at',weekAgo.toISOString()).limit(20000);
+    if(w.error) throw w.error;
+    const tot=await db.from('site_visits').select('visitor',{count:'exact',head:true});
+    if(tot.error) throw tot.error;
+    const uniq=a=>new Set((a||[]).map(r=>r.visitor||'-')).size;
+    const n1=uniq(t.data), n7=uniq(w.data), nt=Number(tot.count||0);
+    box.innerHTML='<div class="tx"><span>زوار النهاردة</span><b>'+n1.toLocaleString('en-US')+'</b></div>'+
+      '<div class="tx"><span>زوار آخر 7 أيام</span><b>'+n7.toLocaleString('en-US')+'</b></div>'+
+      '<div class="tx"><span>إجمالي الزيارات</span><b>'+nt.toLocaleString('en-US')+'</b></div>'+
+      '<div class="unit" style="margin-top:8px">الزائر بيتحسب مرة واحدة في اليوم، من غير أي بيانات شخصية.</div>';
+  }catch(e){
+    box.innerHTML='<div class="unit" style="line-height:2">عداد الزوار لسه مش متفعّل.<br>محتاج جدول <b>site_visits</b> في سوبابيز (ملف SQL مرة واحدة).</div>';
+  }
 }
 
 async function loadOwnerAds(){
@@ -1696,6 +1722,13 @@ try{ var _saved=JSON.parse(localStorage.getItem(CART_KEY)||'{}'); if(_saved&&typ
 paint();loadWallets();loadAds();loadComplaints();loadRef();
 load();
 refreshAuth();
+try{
+  var _vid=null;
+  try{ _vid=localStorage.getItem('hagatak_vid'); }catch(e){}
+  if(!_vid){ _vid='v-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36); try{ localStorage.setItem('hagatak_vid',_vid); }catch(e){} }
+  var _p=(location.pathname||'/')+(location.hash||'');
+  db.from('site_visits').insert({path:String(_p).slice(0,120),visitor:_vid}).then(function(){},function(){});
+}catch(e){}
 try{db.auth.onAuthStateChange(function(){setTimeout(refreshAuth,300);});}catch(e){}
 try{
   db.channel('orders-live')
